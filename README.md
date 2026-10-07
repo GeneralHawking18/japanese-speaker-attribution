@@ -12,3 +12,6 @@ Spec: `docs/superpowers/specs/`. Plan: `docs/superpowers/plans/`.
     uv run pytest                    # unit test, không cần model
     uv run pytest -m integration     # cần model và .env
     uv run python scripts/env_report.py
+
+## Chạy thí nghiệm
+Xem `docs/runbook.md`.

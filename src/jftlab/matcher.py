@@ -5,6 +5,15 @@ from jftlab.types import MatchingConfig, Segment, Turn
 
 
 @dataclass(frozen=True)
+class Piece:
+    start: float
+    end: float
+    speaker: str
+    asr_start: float
+    asr_end: float
+
+
+@dataclass(frozen=True)
 class MatchDecision:
     status: str  # direct | ambiguous | orphan
     speaker: str | None
@@ -49,3 +58,42 @@ def nearest_turn(seg: Segment, turns: list[Turn]) -> tuple[Turn | None, float]:
         if d < best_d:
             best, best_d = t, d
     return best, best_d
+
+
+def _dominant_speaker(s: float, e: float, turns: list[Turn]) -> str | None:
+    per: dict[str, float] = {}
+    for t in turns:
+        ov = overlap(s, e, t.start, t.end)
+        if ov > 0:
+            per[t.speaker] = per.get(t.speaker, 0.0) + ov
+    return max(per, key=per.get) if per else None
+
+
+def build_pieces(seg: Segment, cuts: tuple[float, ...], turns: list[Turn],
+                 cfg: MatchingConfig, audio_dur: float) -> list[Piece]:
+    bounds = [seg.start, *cuts, seg.end]
+    raw = [(bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1)]
+    pieces: list[list] = []  # [start, end, speaker]
+    pending_start: float | None = None
+    for s, e in raw:
+        spk = _dominant_speaker(s, e, turns)
+        too_short = (e - s) < cfg.min_piece_s
+        if spk is None or too_short:
+            if pieces:
+                pieces[-1][1] = e
+            elif pending_start is None:
+                pending_start = s
+            continue
+        start = pending_start if pending_start is not None else s
+        pending_start = None
+        pieces.append([start, e, spk])
+    if pending_start is not None and pieces:
+        pieces[0][0] = pending_start
+    out = []
+    for s, e, spk in pieces:
+        out.append(Piece(
+            start=round(s, 2), end=round(e, 2), speaker=spk,
+            asr_start=round(max(0.0, s - cfg.cut_padding_s), 2),
+            asr_end=round(min(audio_dur, e + cfg.cut_padding_s), 2),
+        ))
+    return out

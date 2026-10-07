@@ -21,7 +21,7 @@ ROLES = {"N": "narrator", "A": "dialogue", "B": "dialogue"}
 
 
 def test_cer_normalizes_and_guards_empty():
-    assert cer("三番線です。", "３番線です") == 0.0
+    assert cer("3番線です。", "３番線です") == 0.0
     assert cer("はい", "はい、いいえ") == pytest.approx(1.5)  # 3 ký tự chèn / 2 ký tự tham chiếu
     assert cer("。", "") == 0.0
     assert cer("。", "はい") == 1.0

@@ -29,3 +29,15 @@ def test_pick_best_prefers_accuracy_then_low_ambiguity_then_base():
     rows[2]["attribution_accuracy_dialogue"] = 0.98
     rows[2]["mean_ambiguous_ratio"] = 0.05
     assert pick_best(rows)["name"] == "base"
+
+
+def test_pick_best_handles_none_accuracy():
+    rows = [{"name": "base", "attribution_accuracy_dialogue": 0.98, "mean_ambiguous_ratio": 0.05},
+            {"name": "bad_config", "attribution_accuracy_dialogue": None, "mean_ambiguous_ratio": 0.02}]
+    assert pick_best(rows)["name"] == "base"
+
+
+def test_pick_best_handles_missing_metrics():
+    rows = [{"name": "base", "attribution_accuracy_dialogue": 0.98, "mean_ambiguous_ratio": 0.05},
+            {"name": "bad_config"}]
+    assert pick_best(rows)["name"] == "base"

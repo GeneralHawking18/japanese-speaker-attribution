@@ -26,10 +26,18 @@ def expand_full(base: MatchingConfig, grid: dict[str, list], keys: list[str]) ->
 
 
 def pick_best(rows: list[dict]) -> dict:
-    best = max(rows, key=lambda r: r["attribution_accuracy_dialogue"])
-    top = [r for r in rows if r["attribution_accuracy_dialogue"] >= best["attribution_accuracy_dialogue"] - TIE_EPS]
-    low = min(r["mean_ambiguous_ratio"] for r in top)
-    top = [r for r in top if r["mean_ambiguous_ratio"] <= low + 1e-9]
+    def get_accuracy(r: dict) -> float:
+        acc = r.get("attribution_accuracy_dialogue")
+        return acc if acc is not None else float("-inf")
+
+    def get_ambiguity(r: dict) -> float:
+        amb = r.get("mean_ambiguous_ratio")
+        return amb if amb is not None else float("inf")
+
+    best = max(rows, key=get_accuracy)
+    top = [r for r in rows if get_accuracy(r) >= get_accuracy(best) - TIE_EPS]
+    low = min(get_ambiguity(r) for r in top)
+    top = [r for r in top if get_ambiguity(r) <= low + 1e-9]
     for r in top:
         if r["name"] == "base":
             return r

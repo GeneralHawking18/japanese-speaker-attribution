@@ -18,6 +18,11 @@ from jftlab.io import list_ids, load_label, save_json  # noqa: E402
 from jftlab.sweep import expand_full, expand_one_at_a_time, pick_best  # noqa: E402
 
 
+def format_metric(val):
+    """Format metric value: '-' for None/missing, otherwise 3 decimals."""
+    return "-" if val is None else f"{val:.3f}"
+
+
 def main() -> None:
     load_dotenv(ROOT / ".env")
     ap = argparse.ArgumentParser()
@@ -42,12 +47,13 @@ def main() -> None:
         results.append({"name": name, **{k: v for k, v in summary.items() if k != "errors"}})
         print(f"{name}: dialogue={summary.get('attribution_accuracy_dialogue')} ambiguous={summary.get('mean_ambiguous_ratio')}")
     best = pick_best(results)
+    (ROOT / "results").mkdir(parents=True, exist_ok=True)
     save_json(ROOT / "results" / f"sweep_{stamp}.json", {"rows": results, "best": best["name"]})
     lines = [f"# Sweep {stamp}", "", "| config | câu đúng (dialogue) | cpCER | ambiguous | DER |", "|---|---|---|---|---|"]
     for r in results:
         mark = " **(chọn)**" if r["name"] == best["name"] else ""
-        lines.append(f"| {r['name']}{mark} | {r.get('attribution_accuracy_dialogue', 0):.3f} | {r.get('mean_cp_cer', 0):.3f} | "
-                     f"{r.get('mean_ambiguous_ratio', 0):.3f} | {r.get('mean_der', 0):.3f} |")
+        lines.append(f"| {r['name']}{mark} | {format_metric(r.get('attribution_accuracy_dialogue'))} | {format_metric(r.get('mean_cp_cer'))} | "
+                     f"{format_metric(r.get('mean_ambiguous_ratio'))} | {format_metric(r.get('mean_der'))} |")
     (ROOT / "results" / f"sweep_{stamp}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"chọn: {best['name']}")
 

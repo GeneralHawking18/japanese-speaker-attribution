@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+work/
+results/
+data/*/audio/
+data/*/wav16k/
+artifacts/
+.pytest_cache/

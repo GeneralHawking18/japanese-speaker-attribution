@@ -1,0 +1,14 @@
+tau_dominance: 0.75
+second_overlap_min_s: 0.4
+second_overlap_min_ratio: 0.25
+orphan_speech_ratio: 0.20
+orphan_max_dist_s: 0.5
+cut_padding_s: 0.15
+min_piece_s: 0.30
+turn_merge_gap_s: 0.30
+turn_min_s: 0.15
+sentence_merge_gap_s: 0.50
+min_speakers: 2
+max_speakers: 3
+asr_chunk_length_s: 15
+max_audio_s: 600

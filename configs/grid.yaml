@@ -1,0 +1,5 @@
+tau_dominance: [0.60, 0.70, 0.75, 0.80, 0.85]
+cut_padding_s: [0.10, 0.15, 0.20]
+min_piece_s: [0.20, 0.30, 0.50]
+orphan_max_dist_s: [0.30, 0.50, 0.80]
+sentence_merge_gap_s: [0.30, 0.50, 0.80]

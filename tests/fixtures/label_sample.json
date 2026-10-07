@@ -1,0 +1,18 @@
+{
+  "id": "jft_dev_001",
+  "speakers": [
+    { "id": "N", "role": "narrator" },
+    { "id": "A", "role": "dialogue", "label": "男の人" },
+    { "id": "B", "role": "dialogue", "label": "女の人" }
+  ],
+  "turns": [
+    { "speaker": "N", "start": 0.30, "end": 3.20 },
+    { "speaker": "A", "start": 4.10, "end": 7.05 },
+    { "speaker": "B", "start": 7.20, "end": 8.60 }
+  ],
+  "sentences": [
+    { "speaker": "N", "start": 0.30, "end": 3.20, "text": "一番。男の人と女の人が話しています。" },
+    { "speaker": "A", "start": 4.10, "end": 7.05, "text": "すみません、この電車は新宿に行きますか？" },
+    { "speaker": "B", "start": 7.20, "end": 8.60, "text": "はい、行きますよ。" }
+  ]
+}

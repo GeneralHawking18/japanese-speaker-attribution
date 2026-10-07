@@ -93,7 +93,7 @@ def build_pieces(seg: Segment, cuts: tuple[float, ...], turns: list[Turn],
     for s, e, spk in pieces:
         out.append(Piece(
             start=round(s, 2), end=round(e, 2), speaker=spk,
-            asr_start=round(max(0.0, s - cfg.cut_padding_s), 2),
-            asr_end=round(min(audio_dur, e + cfg.cut_padding_s), 2),
+            asr_start=max(0.0, round(s - cfg.cut_padding_s, 2)),
+            asr_end=min(audio_dur, round(e + cfg.cut_padding_s, 2)),
         ))
     return out

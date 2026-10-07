@@ -48,3 +48,14 @@ def test_piece_without_any_turn_is_absorbed(cfg):
 
 def test_no_speaker_at_all_returns_empty(cfg):
     assert build_pieces(Segment(0, 1, "x"), (), [], cfg, audio_dur=1.0) == []
+
+
+def test_asr_bounds_never_exceed_audio_dur_with_fractional_audio_dur(cfg):
+    # Regression test for rounding issue: round first, then clamp
+    # audio_dur=2.006, piece ending at 2.0, with padding should not round up above 2.006
+    turns = [Turn(0.0, 2.0, "S00")]
+    seg = Segment(0.0, 2.0, "x")
+    pieces = build_pieces(seg, (), turns, cfg, audio_dur=2.006)
+    assert len(pieces) == 1
+    assert pieces[0].asr_start >= 0.0
+    assert pieces[0].asr_end <= 2.006

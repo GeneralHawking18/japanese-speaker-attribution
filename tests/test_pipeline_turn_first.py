@@ -20,3 +20,20 @@ def test_turn_first_drops_hallucinated_piece(cfg):
     res = run_turn_first([Turn(0, 1, "A"), Turn(2, 3, "B")], cfg, lambda rs: ["はい。", "ご視聴ありがとうございました"], audio_dur=3.0)
     assert [s.text for s in res.segments] == ["はい。"]
     assert res.diagnostics["n_dropped"] == 1
+
+
+def test_turn_first_ranges_clamped_with_fractional_audio_dur(cfg):
+    captured_ranges = []
+    def capture_reasr(rs):
+        captured_ranges.extend(rs)
+        return ["text"] * len(rs)
+
+    # Turn ending near boundary with non-2-decimal audio_dur
+    # With padding, t.end + cfg.cut_padding_s could round up above audio_dur if not clamped properly
+    res = run_turn_first([Turn(14.8, 14.9, "A")], cfg, capture_reasr, audio_dur=14.996)
+
+    # All ranges must be within [0.0, audio_dur]
+    for start, end in captured_ranges:
+        assert start >= 0.0, f"Range start {start} is negative"
+        assert end <= 14.996, f"Range end {end} exceeds audio_dur 14.996"
+        assert start <= end, f"Range start {start} exceeds end {end}"

@@ -86,7 +86,7 @@ def run_hybrid(asr_segs: list[Segment], raw_turns: list[Turn], cfg: MatchingConf
 
 def run_turn_first(raw_turns: list[Turn], cfg: MatchingConfig, reasr: ReAsrFn, audio_dur: float) -> PipelineResult:
     turns = clean_turns(raw_turns, cfg)
-    ranges = [(round(max(0.0, t.start - cfg.cut_padding_s), 2), round(min(audio_dur, t.end + cfg.cut_padding_s), 2)) for t in turns]
+    ranges = [(max(0.0, round(t.start - cfg.cut_padding_s, 2)), min(audio_dur, round(t.end + cfg.cut_padding_s, 2))) for t in turns]
     texts = reasr(ranges) if ranges else []
     attributed: list[Attributed] = []
     dropped: list[dict] = []

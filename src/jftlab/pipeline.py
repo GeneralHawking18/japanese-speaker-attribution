@@ -82,3 +82,22 @@ def run_hybrid(asr_segs: list[Segment], raw_turns: list[Turn], cfg: MatchingConf
         "ambiguous_ratio": round(ambiguous_ratio, 3), "warnings": warnings,
     }
     return PipelineResult(segments, roles, turns, dropped, diagnostics)
+
+
+def run_turn_first(raw_turns: list[Turn], cfg: MatchingConfig, reasr: ReAsrFn, audio_dur: float) -> PipelineResult:
+    turns = clean_turns(raw_turns, cfg)
+    ranges = [(round(max(0.0, t.start - cfg.cut_padding_s), 2), round(min(audio_dur, t.end + cfg.cut_padding_s), 2)) for t in turns]
+    texts = reasr(ranges) if ranges else []
+    attributed: list[Attributed] = []
+    dropped: list[dict] = []
+    for t, text in zip(turns, texts):
+        reason = is_hallucination(text)
+        if reason:
+            dropped.append(_drop(Segment(t.start, t.end, text), reason))
+            continue
+        attributed.append(Attributed(t.start, t.end, text, t.speaker, "turn_first", 1.0, 1.0))
+    segments = merge_sentences(attributed, cfg)
+    roles, warnings = detect_narrator(segments, turns)
+    diagnostics = {"mode": "turn_first", "n_turns": len(turns), "n_dropped": len(dropped),
+                   "n_reasr_pieces": len(ranges), "warnings": warnings}
+    return PipelineResult(segments, roles, turns, dropped, diagnostics)

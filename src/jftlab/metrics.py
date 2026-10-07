@@ -109,8 +109,8 @@ def cp_cer(ref: list[LabelSentence], hyp: list[Attributed]) -> float:
 
 def _annotation(turns: list[Turn]) -> Annotation:
     ann = Annotation()
-    for t in turns:
-        ann[PSegment(t.start, t.end)] = t.speaker
+    for i, t in enumerate(turns):
+        ann[PSegment(t.start, t.end), i] = t.speaker
     return ann
 
 

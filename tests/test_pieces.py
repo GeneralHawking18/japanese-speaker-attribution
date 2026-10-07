@@ -59,3 +59,13 @@ def test_asr_bounds_never_exceed_audio_dur_with_fractional_audio_dur(cfg):
     assert len(pieces) == 1
     assert pieces[0].asr_start >= 0.0
     assert pieces[0].asr_end <= 2.006
+
+
+def test_all_pieces_too_short_falls_back_to_single_whole_segment_piece(cfg):
+    # cắt tại 5.0 → 0.2 s / 0.2 s đều < min_piece_s; không được vứt cả segment
+    turns = [Turn(4.0, 5.05, "S00"), Turn(5.05, 6.0, "S01")]
+    seg = Segment(4.8, 5.2, "はい。")
+    pieces = build_pieces(seg, (5.0,), turns, cfg, audio_dur=10.0)
+    assert [(p.start, p.end, p.speaker) for p in pieces] == [(4.8, 5.2, "S00")]
+    assert pieces[0].asr_start == pytest.approx(4.8 - cfg.cut_padding_s)
+    assert pieces[0].asr_end == pytest.approx(5.2 + cfg.cut_padding_s)

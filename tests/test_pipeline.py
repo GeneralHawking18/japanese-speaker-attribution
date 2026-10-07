@@ -67,3 +67,11 @@ def test_reasr_piece_that_is_hallucination_is_dropped(cfg):
     asr = [Segment(0.0, 2.0, "x")]
     res = run_hybrid(asr, turns, cfg, lambda r: ["はい。", "ご視聴ありがとうございました"], audio_dur=2.0)
     assert [s.text for s in res.segments] == ["はい。"]
+
+
+def test_short_ambiguous_segment_is_attributed_not_dropped(cfg):
+    turns = [Turn(4.0, 5.05, "A"), Turn(5.05, 6.0, "B")]
+    asr = [Segment(4.8, 5.2, "はい。")]
+    res = run_hybrid(asr, turns, cfg, lambda ranges: ["はい。" for _ in ranges], audio_dur=10.0)
+    assert [(s.start, s.end, s.speaker, s.via) for s in res.segments] == [(4.8, 5.2, "S00", "re_asr")]
+    assert res.dropped == []

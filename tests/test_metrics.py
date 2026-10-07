@@ -77,3 +77,12 @@ def test_timestamp_drift():
     assert d["n"] == 3
     assert d["median_start"] == pytest.approx(0.05, abs=1e-6)
     assert d["max_end"] == pytest.approx(0.10, abs=1e-6)
+
+
+def test_der_identical_span_turns_with_different_speakers_not_overwritten():
+    ref = [Turn(0, 2, "A"), Turn(0, 2, "B"), Turn(2, 4, "A")]
+    hyp = [Turn(0, 4, "S00")]
+    r = der(ref, hyp, collar=0.0)
+    assert r["missed"] == pytest.approx(1 / 3, abs=0.01)
+    assert r["confusion"] == pytest.approx(0.0, abs=0.01)
+    assert r["der"] == pytest.approx(1 / 3, abs=0.01)

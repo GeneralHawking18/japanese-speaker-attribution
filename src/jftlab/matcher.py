@@ -89,6 +89,11 @@ def build_pieces(seg: Segment, cuts: tuple[float, ...], turns: list[Turn],
         pieces.append([start, e, spk])
     if pending_start is not None and pieces:
         pieces[0][0] = pending_start
+    if not pieces:
+        # mọi mảnh đều ngắn: không bỏ audio có tiếng nói, gộp thành một mảnh cho cả segment
+        spk = _dominant_speaker(seg.start, seg.end, turns)
+        if spk is not None:
+            pieces = [[seg.start, seg.end, spk]]
     out = []
     for s, e, spk in pieces:
         out.append(Piece(

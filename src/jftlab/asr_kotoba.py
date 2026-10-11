@@ -4,6 +4,9 @@ import numpy as np
 from jftlab.types import Segment
 
 MODEL_ID = "kotoba-tech/kotoba-whisper-v2.1"
+# chunk_length_s=0 dùng long-form gốc của Whisper. Chunking 15 s của pipeline Kotoba v2.1 lỗi
+# (input_features=None trong generate) với transformers 4.57 và 5.x khi audio dài hơn 15 s.
+
 GEN_KWARGS = {"language": "ja", "task": "transcribe"}
 
 
@@ -21,7 +24,7 @@ def chunks_to_segments(chunks: list[dict], audio_dur: float) -> list[Segment]:
 
 
 class KotobaAsr:
-    def __init__(self, device: str, chunk_length_s: int = 15, batch_size: int = 16) -> None:
+    def __init__(self, device: str, chunk_length_s: int = 0, batch_size: int = 16) -> None:
         import torch
         from transformers import pipeline
 

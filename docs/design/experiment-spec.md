@@ -2,8 +2,7 @@
 
 Ngày: 2026-10-07
 Trạng thái: bản nháp chờ duyệt
-Spec thiết kế đi kèm: `2026-10-07-jft-speaker-pipeline-design.md`
-Artifact minh họa: (private link removed)
+Spec thiết kế đi kèm: [`speaker-pipeline-design.md`](speaker-pipeline-design.md)
 
 Mục đích của tài liệu này: trả lời bằng số đo các câu hỏi mà spec thiết kế còn để ngỏ, trước khi code hệ thống thật. Mọi thứ ở đây là prototype dạng script, không phải code production. Kết quả thử nghiệm quyết định giá trị mặc định và chế độ mặc định trong spec thiết kế.
 

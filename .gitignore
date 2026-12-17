@@ -1,10 +1,31 @@
+# Python
 .venv/
-.env
 __pycache__/
 *.pyc
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Audio, labels and run outputs stay local. Test audio is copyrighted:
+# never commit it. data/ holds <split>/audio, <split>/labels, meta.csv.
+data/
 work/
 results/
-data/*/audio/
-data/*/wav16k/
 artifacts/
-.pytest_cache/
+*.wav
+*.mp3
+*.m4a
+*.flac
+
+# OS, editors, local tool state
+.DS_Store
+.idea/
+.vscode/
+.superpowers/
+.claude/settings.local.json

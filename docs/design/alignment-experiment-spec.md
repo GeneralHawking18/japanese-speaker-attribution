@@ -2,8 +2,7 @@
 
 Ngày: 2026-10-08
 Trạng thái: đã duyệt 2026-10-11, kèm sửa đổi ở mục 10
-Liên quan: `2026-10-07-jft-speaker-pipeline-design.md` (thiết kế gốc), `2026-10-07-jft-pipeline-experiment-spec.md` (thí nghiệm E0–E8, định dạng nhãn, số đo)
-Artifact: kết quả chạy thử bài 43 (private link removed), so sánh ba hướng (private link removed)
+Liên quan: [`speaker-pipeline-design.md`](speaker-pipeline-design.md) (thiết kế gốc), [`experiment-spec.md`](experiment-spec.md) (thí nghiệm E0–E8, định dạng nhãn, số đo)
 
 ---
 
@@ -145,7 +144,7 @@ Nhánh phụ, chỉ làm khi T3 chính đã xong: chạy Qwen3-ASR-1.7B (cùng g
 
 ### T4. Holdout và báo cáo
 
-Chạy hệ thống thắng, với tham số đã chốt, trên 5 clip holdout một lần. Viết báo cáo dạng artifact như trang bài 43: bảng số theo hệ thống, sáu số đo theo lỗi, các câu còn gán sai kèm nút nghe.
+Chạy hệ thống thắng, với tham số đã chốt, trên 5 clip holdout một lần. Viết báo cáo dạng một trang HTML như trang đối chiếu bài 43: bảng số theo hệ thống, sáu số đo theo lỗi, các câu còn gán sai kèm nút nghe.
 
 ## 7. Tiêu chí quyết định
 

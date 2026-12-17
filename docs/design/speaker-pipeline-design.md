@@ -2,14 +2,13 @@
 
 Ngày: 2026-10-07
 Trạng thái: bản nháp chờ duyệt
-Tài liệu gốc: `docs/sample-pipeline.md`
-Artifact minh họa: (private link removed)
+Tài liệu gốc: một bản phác thảo pipeline ban đầu (không đưa vào repo)
 
 ---
 
 ## 0. Giả định và phạm vi
 
-Những điều tài liệu gốc không nói rõ, tôi chốt như sau. Sửa nếu sai.
+Những điều bản phác thảo ban đầu không nói rõ được chốt như sau.
 
 | Giả định | Giá trị chọn | Ảnh hưởng nếu khác |
 |---|---|---|
@@ -32,7 +31,7 @@ Những điều tài liệu gốc không nói rõ, tôi chốt như sau. Sửa n
 Kotoba chạy trên toàn bộ audio nên giữ được ngữ cảnh và chất lượng chữ tốt nhất. Diarization chạy độc lập. Ghép hai dòng thời gian bằng phép đo chồng lấn. Chỉ các segment cắt ngang ranh giới người nói mới bị cắt và nhận dạng lại.
 
 - Ưu: chất lượng ASR cao nhất, số lần gọi model ít, hai nhánh chạy song song.
-- Nhược: cần thuật toán ghép có quy tắc biên rõ ràng. Đây là phần tài liệu gốc còn thiếu và spec này bổ sung.
+- Nhược: cần thuật toán ghép có quy tắc biên rõ ràng. Đây là phần bản phác thảo ban đầu còn thiếu và spec này bổ sung.
 
 ### B. Diarization trước, ASR theo từng turn
 
@@ -375,7 +374,7 @@ Việc tạo mảnh, đệm và gọi re-ASR nằm trong use case vì cần `IAs
 
 | Test | Input | Kỳ vọng |
 |---|---|---|
-| direct cơ bản | 4 câu mẫu trong tài liệu gốc | 4 `direct`, dominance 1.0 |
+| direct cơ bản | 4 câu mẫu trong bản phác thảo ban đầu | 4 `direct`, dominance 1.0 |
 | trôi timestamp | 4 câu dịch +0.4 s | vẫn `direct`, coverage giảm, speaker không đổi |
 | ambiguous | segment 0.2 đến 6.1, turn A 0.2 đến 3.4, B 3.4 đến 6.1 | `ambiguous`, cut_points = [3.4] |
 | câu ngắn trôi | `はい。` 0.5 s trôi 0.2 s | `direct`, coverage 0.6 |
